@@ -1,16 +1,17 @@
 ---
 import { contact } from "../data/content";
+import Icon from "./Icon.astro";
 ---
 
 <footer class="site-footer" id="contato">
   <div class="container bar">
     <div class="lines mono">
-      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a href={`mailto:${contact.email}`}><Icon name="mail" size={16} />{contact.email}</a>
       <a href={contact.githubUrl} target="_blank" rel="noreferrer noopener"
-        >{contact.githubLabel}</a
+        ><Icon name="github" size={16} />{contact.githubLabel}</a
       >
       <a href={contact.linkedinUrl} target="_blank" rel="noreferrer noopener"
-        >{contact.linkedinLabel}</a
+        ><Icon name="linkedin" size={16} />{contact.linkedinLabel}</a
       >
     </div>
     <p class="mono note">Rio Grande, RS — Brasil</p>
@@ -40,6 +41,9 @@ import { contact } from "../data/content";
   }
 
   .lines a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--text-muted);
     border-bottom: 1px solid transparent;
   }

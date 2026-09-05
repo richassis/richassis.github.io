@@ -1,0 +1,43 @@
+---
+interface Props {
+  label: string;
+  src?: string;
+  alt?: string;
+  ratio?: string;
+}
+const { label, src, alt, ratio = "16 / 9" } = Astro.props;
+---
+
+{
+  src ? (
+    <img class="figure" style={{ aspectRatio: ratio }} src={src} alt={alt ?? label} loading="lazy" />
+  ) : (
+    <div class="figure placeholder" style={{ aspectRatio: ratio }}>
+      <p class="mono">{label}</p>
+    </div>
+  )
+}
+
+<style>
+  .figure {
+    width: 100%;
+    border-radius: var(--radius-image);
+    object-fit: cover;
+  }
+
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-4);
+    border: 1px dashed var(--border-strong);
+    background: var(--surface);
+  }
+
+  .placeholder p {
+    font-size: 12px;
+    color: var(--text-faint);
+    max-width: 32ch;
+  }
+</style>

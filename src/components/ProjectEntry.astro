@@ -1,0 +1,192 @@
+---
+import Tag from "./Tag.astro";
+import Icon from "./Icon.astro";
+import ImagePlaceholder from "./ImagePlaceholder.astro";
+import type { Entry } from "../data/content";
+
+interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+---
+
+<details class="entry" id={entry.slug}>
+  <summary class="summary">
+    <div class="summary-main">
+      <div class="summary-top">
+        <p class="org mono">{entry.org}</p>
+        {
+          entry.liveUrl && (
+            <a
+              class="live-badge mono"
+              href={entry.liveUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              onclick="event.stopPropagation()"
+            >
+              ● ao vivo
+            </a>
+          )
+        }
+      </div>
+      <h3>{entry.title}</h3>
+      <p class="role-period mono">{entry.role} · {entry.period}</p>
+      <p class="one-liner">{entry.oneLiner}</p>
+    </div>
+    <Icon name="chevron" class="chevron" />
+  </summary>
+
+  <div class="body">
+    <ImagePlaceholder
+      label={entry.image ? entry.imageAlt ?? entry.title : `imagem — ${entry.imageAlt ?? entry.title} (adicionar)`}
+      src={entry.image}
+      alt={entry.imageAlt}
+    />
+
+    <ul class="highlights">
+      {entry.highlights.map((h) => <li>{h}</li>)}
+    </ul>
+
+    <div class="stack">
+      {entry.stack.map((s) => <Tag label={s} />)}
+    </div>
+
+    {
+      entry.liveUrl && (
+        <a class="cta mono" href={entry.liveUrl} target="_blank" rel="noreferrer noopener">
+          acessar {entry.liveLabel}
+          <Icon name="external" size={14} />
+        </a>
+      )
+    }
+  </div>
+</details>
+
+<style>
+  .entry {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--surface);
+  }
+
+  .entry + .entry {
+    margin-top: var(--space-4);
+  }
+
+  .entry[open] {
+    border-color: var(--border-strong);
+  }
+
+  .summary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .summary:hover {
+    background: var(--surface-hover);
+  }
+
+  .summary-main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .summary-top {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .org {
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+
+  .live-badge {
+    font-size: 11px;
+    color: var(--accent);
+    border-bottom: 1px solid transparent;
+  }
+
+  .live-badge:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .role-period {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .one-liner {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 62ch;
+    margin-top: var(--space-1);
+  }
+
+  :global(.chevron) {
+    flex-shrink: 0;
+    margin-top: 4px;
+    color: var(--text-faint);
+    transition: transform 0.2s ease;
+  }
+
+  .entry[open] :global(.chevron) {
+    transform: rotate(180deg);
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: 0 var(--space-6) var(--space-6);
+  }
+
+  .highlights {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: 18px;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  .highlights li::marker {
+    color: var(--text-faint);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .cta {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 2px;
+  }
+</style>

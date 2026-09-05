@@ -1,14 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionHeading from "../components/SectionHeading.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import ProjectEntry from "../components/ProjectEntry.astro";
+import ImagePlaceholder from "../components/ImagePlaceholder.astro";
+import Icon from "../components/Icon.astro";
 import Tag from "../components/Tag.astro";
 import {
   profile,
   contact,
-  featuredProjects,
-  otherProjects,
-  experience,
+  currentEntries,
+  pastEntries,
   publications,
   skills,
   education,
@@ -20,62 +21,66 @@ import {
   title="Richard de Assis — Desenvolvedor & Automação Industrial"
   description="Desenvolvedor e técnico em automação industrial, no 6º semestre de Engenharia de Computação. Desenvolvimento web full-stack, automação industrial/redes de protocolo e robótica aplicada."
 >
-  <section class="hero container">
-    <h1>{profile.name}</h1>
-    <p class="role mono">{profile.role}</p>
-    <p class="tagline measure">{profile.tagline}</p>
-    <p class="bio measure">{profile.bio}</p>
-    <div class="hero-links mono">
-      <a href={`mailto:${contact.email}`}>{contact.email}</a>
-      <a href={contact.githubUrl} target="_blank" rel="noreferrer noopener"
-        >{contact.githubLabel}</a
-      >
-      <a href={contact.linkedinUrl} target="_blank" rel="noreferrer noopener"
-        >{contact.linkedinLabel}</a
-      >
+  <section class="hero container" id="sobre">
+    <div class="hero-photo">
+      <ImagePlaceholder label="sua foto (adicionar)" src={profile.photo ?? undefined} ratio="1 / 1" />
     </div>
+
+    <div class="hero-text">
+      <h1>{profile.name}</h1>
+      <p class="role mono">{profile.role}</p>
+      <p class="tagline measure">{profile.tagline}</p>
+      <p class="bio measure">{profile.bio}</p>
+
+      <div class="focus">
+        {profile.focus.map((f) => <Tag label={f} />)}
+      </div>
+
+      <div class="hero-links mono">
+        <a href={`mailto:${contact.email}`}><Icon name="mail" size={16} />E-mail</a>
+        <a href={contact.githubUrl} target="_blank" rel="noreferrer noopener"
+          ><Icon name="github" size={16} />GitHub</a
+        >
+        <a href={contact.linkedinUrl} target="_blank" rel="noreferrer noopener"
+          ><Icon name="linkedin" size={16} />LinkedIn</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="formacao">
+    <SectionHeading eyebrow="Base" title="Formação" />
+
+    <ul class="education">
+      {
+        education.map((ed) => (
+          <li>
+            <h3>{ed.degree}</h3>
+            <p class="meta mono">
+              {ed.school} · {ed.period}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="languages mono">
+      {languages.map((l) => `${l.name} — ${l.level}`).join(" · ")}
+    </p>
   </section>
 
   <section class="container section" id="projetos">
     <SectionHeading eyebrow="Trabalho" title="Projetos" />
 
-    <div class="featured-grid">
-      {featuredProjects.map((p) => <ProjectCard project={p} />)}
+    <h3 class="group-title mono">Atual</h3>
+    <div class="entry-list">
+      {currentEntries.map((e) => <ProjectEntry entry={e} />)}
     </div>
 
-    <div class="other-grid">
-      {otherProjects.map((p) => <ProjectCard project={p} />)}
+    <h3 class="group-title mono">Concluído</h3>
+    <div class="entry-list">
+      {pastEntries.map((e) => <ProjectEntry entry={e} />)}
     </div>
-  </section>
-
-  <section class="container section" id="experiencia">
-    <SectionHeading eyebrow="Trajetória" title="Experiência" />
-
-    <ol class="timeline">
-      {
-        experience.map((entry) => (
-          <li class="entry">
-            <div class="entry-head">
-              <h3>{entry.org}</h3>
-              <p class="meta mono">
-                {entry.role} · {entry.period}
-                {entry.location && ` · ${entry.location}`}
-              </p>
-            </div>
-            <ul class="detail measure">
-              {entry.detail.map((d) => (
-                <li>{d}</li>
-              ))}
-            </ul>
-            {entry.projectSlug && (
-              <a class="project-link mono" href={`/projetos/${entry.projectSlug}`}>
-                Ver projeto →
-              </a>
-            )}
-          </li>
-        ))
-      }
-    </ol>
   </section>
 
   <section class="container section" id="publicacoes">
@@ -88,10 +93,10 @@ import {
             <p class="pub-title">{pub.title}</p>
             <p class="pub-meta mono">
               {pub.role} · {pub.venue}
-              {pub.projectSlug && (
+              {pub.entrySlug && (
                 <>
                   {" · "}
-                  <a href={`/projetos/${pub.projectSlug}`}>ver projeto →</a>
+                  <a href={`#${pub.entrySlug}`}>ver projeto ↓</a>
                 </>
               )}
             </p>
@@ -119,27 +124,6 @@ import {
       }
     </div>
   </section>
-
-  <section class="container section" id="formacao">
-    <SectionHeading eyebrow="Base" title="Formação" />
-
-    <ul class="education">
-      {
-        education.map((ed) => (
-          <li>
-            <h3>{ed.degree}</h3>
-            <p class="meta mono">
-              {ed.school} · {ed.period}
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-
-    <p class="languages mono">
-      {languages.map((l) => `${l.name} — ${l.level}`).join(" · ")}
-    </p>
-  </section>
 </BaseLayout>
 
 <style>
@@ -149,14 +133,36 @@ import {
 
   .hero {
     padding: var(--space-16) var(--space-6) var(--space-12);
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .hero-photo {
+    width: 140px;
+  }
+
+  .hero-text {
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
     align-items: flex-start;
+    min-width: 0;
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-photo {
+      width: 96px;
+    }
   }
 
   .hero h1 {
-    font-size: clamp(40px, 7vw, 68px);
+    font-size: clamp(36px, 6vw, 56px);
     font-weight: 300;
     line-height: 1.05;
   }
@@ -167,7 +173,7 @@ import {
   }
 
   .tagline {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 400;
     color: var(--text);
     margin-top: var(--space-2);
@@ -176,6 +182,13 @@ import {
   .bio {
     font-size: 16px;
     color: var(--text-muted);
+  }
+
+  .focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
   }
 
   .hero-links {
@@ -187,6 +200,9 @@ import {
   }
 
   .hero-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
     color: var(--text-muted);
     border-bottom: 1px solid transparent;
   }
@@ -197,40 +213,16 @@ import {
     border-bottom-color: var(--accent);
   }
 
-  .featured-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-    margin-bottom: var(--space-6);
-  }
-
-  .other-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6);
-  }
-
-  @media (max-width: 720px) {
-    .other-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .timeline {
+  .education {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: var(--space-12);
+    gap: var(--space-6);
   }
 
-  .entry {
-    border-left: 1px solid var(--border);
-    padding-left: var(--space-6);
-  }
-
-  .entry-head h3 {
+  .education h3 {
     font-size: 18px;
     font-weight: 500;
   }
@@ -241,24 +233,26 @@ import {
     margin-top: var(--space-1);
   }
 
-  .detail {
-    margin-top: var(--space-4);
-    padding-left: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  .languages {
+    margin-top: var(--space-8);
+    font-size: 13px;
     color: var(--text-muted);
   }
 
-  .detail li::marker {
+  .group-title {
+    font-size: 13px;
+    font-weight: 500;
     color: var(--text-faint);
+    margin: var(--space-8) 0 var(--space-4);
   }
 
-  .project-link {
-    display: inline-block;
-    margin-top: var(--space-4);
-    font-size: 13px;
-    color: var(--accent);
+  .group-title:first-of-type {
+    margin-top: 0;
+  }
+
+  .entry-list {
+    display: flex;
+    flex-direction: column;
   }
 
   .publications {
@@ -308,25 +302,5 @@ import {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
-  }
-
-  .education {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-6);
-  }
-
-  .education h3 {
-    font-size: 18px;
-    font-weight: 500;
-  }
-
-  .languages {
-    margin-top: var(--space-8);
-    font-size: 13px;
-    color: var(--text-muted);
   }
 </style>
