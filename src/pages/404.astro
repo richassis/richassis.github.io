@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404 — Richard de Assis" description="Página não encontrada.">
+  <section class="container not-found">
+    <p class="code mono">404</p>
+    <h1>Página não encontrada</h1>
+    <a class="back mono" href="/">← voltar para a home</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: var(--space-16) var(--space-6);
+    min-height: 40vh;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .code {
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 32px;
+    font-weight: 300;
+  }
+
+  .back {
+    font-size: 14px;
+    color: var(--text-muted);
+    border-bottom: 1px solid transparent;
+  }
+
+  .back:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+</style>

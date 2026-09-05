@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Tag from "../../components/Tag.astro";
+import { projects } from "../../data/content";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} — Richard de Assis`}
+  description={project.oneLiner}
+>
+  <article class="container project">
+    <a class="back mono" href="/#projetos">← projetos</a>
+
+    <header class="project-head">
+      <p class="org mono">{project.org}</p>
+      <h1>{project.title}</h1>
+      <p class="period mono">{project.period}</p>
+      <p class="one-liner measure">{project.oneLiner}</p>
+
+      <div class="stack">
+        {project.stack.map((s) => <Tag label={s} />)}
+      </div>
+
+      {
+        project.liveUrl && (
+          <a
+            class="live-cta mono"
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            acessar {project.liveLabel} ↗
+          </a>
+        )
+      }
+    </header>
+
+    <section class="body">
+      <h2>O que foi feito</h2>
+      <ul class="highlights measure">
+        {project.highlights.map((h) => <li>{h}</li>)}
+      </ul>
+    </section>
+
+    <section class="body">
+      <h2>Por que entra no portfólio</h2>
+      <p class="angle measure">{project.angle}</p>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  .project {
+    padding: var(--space-8) var(--space-6) var(--space-16);
+  }
+
+  .back {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .back:hover {
+    color: var(--accent);
+  }
+
+  .project-head {
+    margin-top: var(--space-8);
+    padding-bottom: var(--space-12);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .org {
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 300;
+    margin-top: var(--space-2);
+  }
+
+  .period {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+  }
+
+  .one-liner {
+    font-size: 18px;
+    color: var(--text-muted);
+    margin-top: var(--space-4);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+
+  .live-cta {
+    display: inline-block;
+    margin-top: var(--space-6);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 2px;
+  }
+
+  .body {
+    margin-top: var(--space-12);
+  }
+
+  .body h2 {
+    font-size: 24px;
+    margin-bottom: var(--space-6);
+  }
+
+  .highlights {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding-left: 18px;
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  .highlights li::marker {
+    color: var(--text-faint);
+  }
+
+  .angle {
+    color: var(--text-muted);
+  }
+</style>

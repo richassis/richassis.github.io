@@ -1,0 +1,57 @@
+---
+import { contact } from "../data/content";
+---
+
+<footer class="site-footer" id="contato">
+  <div class="container bar">
+    <div class="lines mono">
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a href={contact.githubUrl} target="_blank" rel="noreferrer noopener"
+        >{contact.githubLabel}</a
+      >
+      <a href={contact.linkedinUrl} target="_blank" rel="noreferrer noopener"
+        >{contact.linkedinLabel}</a
+      >
+    </div>
+    <p class="mono note">Rio Grande, RS — Brasil</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--border);
+    padding: var(--space-12) 0 var(--space-16);
+    margin-top: var(--space-16);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .lines {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    font-size: 13px;
+  }
+
+  .lines a {
+    color: var(--text-muted);
+    border-bottom: 1px solid transparent;
+  }
+
+  .lines a:hover,
+  .lines a:focus-visible {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .note {
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<span class="tag mono">{label}</span>
+
+<style>
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-tag);
+    padding: 3px 8px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+</style>

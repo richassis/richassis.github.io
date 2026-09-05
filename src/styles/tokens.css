@@ -1,0 +1,35 @@
+:root {
+  --bg: #0d0f10;
+  --surface: #16191b;
+  --surface-hover: rgba(255, 255, 255, 0.04);
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.18);
+
+  --text: #f2f3f4;
+  --text-muted: #9aa0a3;
+  --text-faint: #565b5e;
+
+  --accent: #3dff9e;
+  --accent-70: rgba(61, 255, 158, 0.7);
+  --accent-40: rgba(61, 255, 158, 0.4);
+  --accent-dim: rgba(61, 255, 158, 0.12);
+
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --measure: 680px;
+  --radius-card: 12px;
+  --radius-button: 8px;
+  --radius-tag: 6px;
+  --radius-image: 10px;
+}

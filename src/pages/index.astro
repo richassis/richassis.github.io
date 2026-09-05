@@ -1,0 +1,332 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionHeading from "../components/SectionHeading.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import Tag from "../components/Tag.astro";
+import {
+  profile,
+  contact,
+  featuredProjects,
+  otherProjects,
+  experience,
+  publications,
+  skills,
+  education,
+  languages,
+} from "../data/content";
+---
+
+<BaseLayout
+  title="Richard de Assis — Desenvolvedor & Automação Industrial"
+  description="Desenvolvedor e técnico em automação industrial, no 6º semestre de Engenharia de Computação. Desenvolvimento web full-stack, automação industrial/redes de protocolo e robótica aplicada."
+>
+  <section class="hero container">
+    <h1>{profile.name}</h1>
+    <p class="role mono">{profile.role}</p>
+    <p class="tagline measure">{profile.tagline}</p>
+    <p class="bio measure">{profile.bio}</p>
+    <div class="hero-links mono">
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a href={contact.githubUrl} target="_blank" rel="noreferrer noopener"
+        >{contact.githubLabel}</a
+      >
+      <a href={contact.linkedinUrl} target="_blank" rel="noreferrer noopener"
+        >{contact.linkedinLabel}</a
+      >
+    </div>
+  </section>
+
+  <section class="container section" id="projetos">
+    <SectionHeading eyebrow="Trabalho" title="Projetos" />
+
+    <div class="featured-grid">
+      {featuredProjects.map((p) => <ProjectCard project={p} />)}
+    </div>
+
+    <div class="other-grid">
+      {otherProjects.map((p) => <ProjectCard project={p} />)}
+    </div>
+  </section>
+
+  <section class="container section" id="experiencia">
+    <SectionHeading eyebrow="Trajetória" title="Experiência" />
+
+    <ol class="timeline">
+      {
+        experience.map((entry) => (
+          <li class="entry">
+            <div class="entry-head">
+              <h3>{entry.org}</h3>
+              <p class="meta mono">
+                {entry.role} · {entry.period}
+                {entry.location && ` · ${entry.location}`}
+              </p>
+            </div>
+            <ul class="detail measure">
+              {entry.detail.map((d) => (
+                <li>{d}</li>
+              ))}
+            </ul>
+            {entry.projectSlug && (
+              <a class="project-link mono" href={`/projetos/${entry.projectSlug}`}>
+                Ver projeto →
+              </a>
+            )}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="container section" id="publicacoes">
+    <SectionHeading eyebrow="Pesquisa" title="Publicações" />
+
+    <ul class="publications">
+      {
+        publications.map((pub) => (
+          <li class="pub">
+            <p class="pub-title">{pub.title}</p>
+            <p class="pub-meta mono">
+              {pub.role} · {pub.venue}
+              {pub.projectSlug && (
+                <>
+                  {" · "}
+                  <a href={`/projetos/${pub.projectSlug}`}>ver projeto →</a>
+                </>
+              )}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container section" id="competencias">
+    <SectionHeading eyebrow="Ferramentas" title="Competências" />
+
+    <div class="skills-grid">
+      {
+        skills.map((group) => (
+          <div class="skill-group">
+            <h3 class="mono">{group.category}</h3>
+            <div class="skill-tags">
+              {group.items.map((item) => (
+                <Tag label={item} />
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="container section" id="formacao">
+    <SectionHeading eyebrow="Base" title="Formação" />
+
+    <ul class="education">
+      {
+        education.map((ed) => (
+          <li>
+            <h3>{ed.degree}</h3>
+            <p class="meta mono">
+              {ed.school} · {ed.period}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="languages mono">
+      {languages.map((l) => `${l.name} — ${l.level}`).join(" · ")}
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .section {
+    padding: var(--space-16) var(--space-6);
+  }
+
+  .hero {
+    padding: var(--space-16) var(--space-6) var(--space-12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 68px);
+    font-weight: 300;
+    line-height: 1.05;
+  }
+
+  .role {
+    font-size: 15px;
+    color: var(--text-muted);
+  }
+
+  .tagline {
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--text);
+    margin-top: var(--space-2);
+  }
+
+  .bio {
+    font-size: 16px;
+    color: var(--text-muted);
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin-top: var(--space-4);
+    font-size: 13px;
+  }
+
+  .hero-links a {
+    color: var(--text-muted);
+    border-bottom: 1px solid transparent;
+  }
+
+  .hero-links a:hover,
+  .hero-links a:focus-visible {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .featured-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-6);
+  }
+
+  .other-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  @media (max-width: 720px) {
+    .other-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  .entry {
+    border-left: 1px solid var(--border);
+    padding-left: var(--space-6);
+  }
+
+  .entry-head h3 {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+  }
+
+  .detail {
+    margin-top: var(--space-4);
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    color: var(--text-muted);
+  }
+
+  .detail li::marker {
+    color: var(--text-faint);
+  }
+
+  .project-link {
+    display: inline-block;
+    margin-top: var(--space-4);
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  .publications {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .pub-title {
+    font-size: 17px;
+    max-width: var(--measure);
+  }
+
+  .pub-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+  }
+
+  .pub-meta a {
+    color: var(--accent);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+
+  @media (max-width: 720px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .skill-group h3 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-faint);
+    margin-bottom: var(--space-3);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .education {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .education h3 {
+    font-size: 18px;
+    font-weight: 500;
+  }
+
+  .languages {
+    margin-top: var(--space-8);
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+</style>
